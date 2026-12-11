@@ -4,6 +4,8 @@
 
 Lompat turns every Malaysian federal, state and by-election since 1955 (27,212 candidacies, 14,845 people, 133 parties) into a single [Relate](https://relatedb.ai) store, `lompat.rl`. People, agents and the bundled app can then answer questions that a results table can't.
 
+**Live demo:** https://lompat.streamlit.app · **Video:** see the Devpost entry, or [`docs/lompat_demo.mp4`](docs/lompat_demo.mp4)
+
 **The question at its heart:** a candidate stood under party A at one election and party B at the next. Did they actually move, or was their party renamed, merged or dissolved around them?
 
 A ballot table only records the label on each election day. The answer lives in the *connections*: the candidate's career chain joined to the party succession records (renames, mergers, absorptions, splits and splinters). Lompat walks that graph for every one of the 12,739 career steps in the data and writes the verdict back onto the relationship.
