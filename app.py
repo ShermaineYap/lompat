@@ -106,7 +106,7 @@ cols = st.columns(5)
 for col, (big, small) in zip(cols, [
     (f"{c['Person']:,}", "candidates"), (f"{c['Contest']:,}", "contests, 1955 to 2026"),
     (f"{sum(r['steps'] for r in summary):,}", "party-label changes"),
-    (f"{c['Party']}", "parties, linked by succession"), (f"{size_mb:.0f} MB", "one .rl file, opened read-only")]):
+    (f"{c['Party']}", "parties, linked by succession"), (f"{size_mb:.0f} MB" if size_mb >= 1 else "1 file", "one .rl store, opened read-only")]):
     col.markdown(f"<div class='stat'><b>{big}</b><span>{small}</span></div>", unsafe_allow_html=True)
 st.write("")
 
