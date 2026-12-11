@@ -225,11 +225,16 @@ with tab_chain:
             people, contests = chain[0]["people"], chain[0]["contests"]
             st.markdown(f"**{len(contests)} contest{'s' if len(contests) > 1 else ''}** link "
                         f"{people[0]} and {people[-1]}.")
-            dot = ["digraph{rankdir=LR; bgcolor=transparent; node[shape=box style=\"rounded,filled\" fillcolor=\"#eef3f8\" color=\"#9fb3c8\" fontname=Helvetica fontsize=11]; edge[color=\"#9fb3c8\" fontname=Helvetica fontsize=9]"]
+            steps_html = []
             for i, c_ in enumerate(contests):
-                dot.append(f'"{dot_escape(people[i])}" -> "{dot_escape(people[i+1])}" [label="{dot_escape(c_)}" dir=none]')
-            dot.append("}")
-            st.graphviz_chart("\n".join(dot))
+                date, _, seat = c_.partition(" ")
+                steps_html.append(
+                    f"<div style='display:flex;align-items:center;gap:12px;margin:6px 0'>"
+                    f"<div style='min-width:260px;background:#eef3f8;border:1px solid #9fb3c8;border-radius:8px;padding:6px 12px;font-weight:600'>{people[i]}</div>"
+                    f"<div style='color:#5b6673;font-size:.9rem'>stood with</div>"
+                    f"<div style='min-width:260px;background:#eef3f8;border:1px solid #9fb3c8;border-radius:8px;padding:6px 12px;font-weight:600'>{people[i+1]}</div>"
+                    f"<div style='color:#2f7ebd;font-size:.9rem'>in {seat}, {date}</div></div>")
+            st.markdown("".join(steps_html), unsafe_allow_html=True)
         show_query("faced_chain", chain_ms, {"a": pa["uid"], "b": pb["uid"]})
 
 # ------------------------------------------------------------------ family
